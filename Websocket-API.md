@@ -50,7 +50,7 @@ Here is a sample request message to get the available tickers.
 ```
 {
  type : "request",
- event: "some unique identifer to get match the response for this request",
+ event: "some unique identifier to get match the response for this request",
  topic: "availabletickers",
  data : {}
 }
@@ -58,5 +58,14 @@ Here is a sample request message to get the available tickers.
 The response for the above request will be
 
 ```
-
+{
+  "type": "response",
+  "topic": "availabletickers",
+  "event": "same unique identifier sent with the request",
+  "data": [
+    "BTC/USD",
+    "BTC/CAD",
+    "BTC/USDT"
+  ]
+}
 ```
