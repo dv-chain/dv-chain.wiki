@@ -75,7 +75,7 @@ Subscription message subscribes to events that are streamed to the client, it ca
 {
  type: "subscribe",
  topic: "BTC/USD",
- event: "prices",
+ event: "price",
  data : {}
 }
 ```
