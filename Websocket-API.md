@@ -8,7 +8,7 @@ For connecting to dvotc websocket you need and API key and Secret which should b
 
 ```wss://demo.dvchain.co/websocket```
 
-Authentication should be passed in the headers along with the following values.
+For authentication, you should be pass in the following headers
 
 ```
 DV-API-KEY=YOUR_API_KEY
