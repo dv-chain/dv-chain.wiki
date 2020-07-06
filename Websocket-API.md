@@ -26,7 +26,7 @@ Timestamp in millisecons
 Time window in milliseconds before which the connection should be established from the timestamp provided.
 
 ```HMAC_OF_DV_HEADER```
-The base64 encoded HMAC SHA256 signature using your secret generated from the dvotc webapp for the parameters provided in the following format base64(hmac256(concat(apikey,timestamp,timewindow))
+The base64 encoded HMAC SHA256 signature using your secret generated from the dvotc webapp for the parameters provided in the following format base64(hmacsha256(concat(apikey,timestamp,timewindow))
 
 ### Message Format
 
