@@ -2,6 +2,8 @@
 
 For connecting to dvotc websocket you need and API key and Secret which should be created in dv otc website under the account section.
 
+
+
 ### WS URL Format
 
 ```wss://demo.dvchain.co/websocket?apikey=YOUR_API_KEY&timestamp=UNIX_TIMESTAMP_IN_MILLIS&timewindow=TIMEWINDOW_FOR_CONNECTION&signature=HMAC_OF_PARAMS```
