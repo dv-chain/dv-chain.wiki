@@ -24,15 +24,18 @@ All messages are sent as JSON string. All message should have the following fiel
 
 ```
 {
-type : "type of message", //Supported are subscribe, unsubscribe, ping, request
-topic: "", //Subscription topic, for example BTC/USD for price feed
-event : "", //Event subscribing too, example: prices or unique id which will be echoed back in case of request type
-data : "", //This is the body of message which contains more details if available
+  type : "type of message", //Supported are subscribe, unsubscribe, ping, request
+  topic: "", //Subscription topic, for example BTC/USD for price feed
+  event : "", //Event subscribing too, example: prices or unique id which will be echoed back in case of 
+  request type
+  data : "", //This is the body of message which contains more details if available
 }
 
 ```
 
 #### Subscription Message
+
+Subscription message subscribes to events that are streamed to the client, it can be prices, order updates, batch creation. Below is a sample request for subscribing to price events.
 
 ```
 {
@@ -40,6 +43,33 @@ data : "", //This is the body of message which contains more details if availabl
  topic: "BTC/USD",
  event: "prices",
  data : {}
+}
+```
+
+Below is a sample event for price feed
+
+```
+{
+  "type": "subscribe",
+  "topic": "BTC/USD",
+  "data": {
+    "levels": [
+      {
+        "sellPrice": 9307.53,
+        "buyPrice": 9316.84,
+        "maxQuantity": 2.684655443454568
+      },
+      {
+        "sellPrice": 9306.29,
+        "buyPrice": 9317.44,
+        "maxQuantity": 8.0542423532883
+      }
+    ],
+    "lastUpdate": 1594056228,
+    "quoteId": "51a1d123-6642-4704-83f7-24b253a9d45a",
+    "market": "BTC/USD"
+  },
+  "event": "price"
 }
 ```
 
@@ -69,3 +99,48 @@ The response for the above request will be
   ]
 }
 ```
+
+#### Ping message
+
+It is recommended to send a ping message every few mins to ensure the connection is active and there is no back pressure. A sample ping message is shown below.
+
+```
+{ 
+  type : "ping",
+  event: "1594057596919", //whatever sent is echoed back
+  topic: "whatever sent is echoed back",
+  data: {}
+}
+```
+Below is the pong
+```
+{ 
+  type : "ping",
+  event: "1594057596919", 
+  topic: "whatever sent is echoed back",
+  data: {}
+}
+```
+
+#### Place Order Message
+
+```
+{ 
+  type : "request",
+  event: "1a272103-8a9a-454f-8d68-c5203302ff9d", 
+  topic: "createorder",
+  data: {
+    quoteId: "1a272103-8a9a-454f-8d68-c5203302ff9d",
+    orderType: "MARKET", //or Limit
+    asset : "BTC",
+    counterAsset: "USD",
+    price : "125423",
+    limitPrice : "only for limit orders",
+    qty: "0.00045",
+    side : "Buy",
+    clientTag : "SOME CLIENT TAG",
+  }
+}
+```
+
+
