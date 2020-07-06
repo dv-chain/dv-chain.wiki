@@ -26,7 +26,36 @@ Timestamp in millisecons
 Time window in milliseconds before which the connection should be established from the timestamp provided.
 
 ```HMAC_OF_DV_HEADER```
+
 The base64 encoded HMAC SHA256 signature using your secret generated from the dvotc webapp for the parameters provided in the following format base64(hmacsha256(concat(apikey,timestamp,timewindow))
+
+Below is a sample example for generating signature in a linux
+
+It is a 3 step process
+
+1. Generating the signing message by concatenating apikey,timestamp and timewindow. (90400a77-ae57-4921-b2b9-cf390f2b091f159406360147620000)
+2. Generating hmac sha256 hash.
+3. Base64 encode the hash to generate the dv signature.
+
+```
+[linux]$ echo -n "90400a77-ae57-4921-b2b9-cf390f2b091f159406360147620000" | openssl dgst -binary -sha256 -hmac "ab064065dde744f95b2d5d66415fd5ad" | openssl base64
+dCcKftcxcXq+iI90nbnc/1PgOoK5/C59fAhqBWApJzo=
+``` 
+where 
+
+|value	|description||
+|---	|---	|---|
+|90400a77-ae57-4921-b2b9-cf390f2b091f|API KEY   	| Obtained from the dvotc webapp|
+|1594063601476|timestamp   	| Current timestamp|
+|20000|timewindow|Timewithin this connection should be established|
+|ab064065dde744f95b2d5d66415fd5ad|secret key|Obtained from the dvotc webapp|
+|dCcKftcxcXq+iI90nbnc/1PgOoK5/C59fAhqBWApJzo=|Generated signature|
+
+
+
+
+
+For using hmac in different programming languages see https://github.com/danharper/hmac-examples
 
 ### Message Format
 
