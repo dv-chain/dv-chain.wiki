@@ -16,18 +16,13 @@ DV-TIMESTAMP=UNIX_TIMESTAMP_IN_MILLIS
 DV-TIMEWINDOW=TIMEWINDOW_FOR_CONNECTION
 DV-SIGNATURE=HMAC_OF_DV_HEADER
 ```
-```YOUR_API_KEY```
-API Key generated in DVOTC web app
-
-```UNIX_TIMESTAMP_IN_MILLIS```
-Timestamp in millisecons
-
-```TIMEWINDOW_FOR_CONNECTION```
-Time window in milliseconds before which the connection should be established from the timestamp provided.
-
-```HMAC_OF_DV_HEADER```
-
-The base64 encoded HMAC SHA256 signature using your secret generated from the dvotc webapp for the parameters provided in the following format base64(hmacsha256(concat(apikey,timestamp,timewindow))
+where 
+| key | description|
+|---|---|
+|```YOUR_API_KEY```|API Key generated in DVOTC web app|
+|```UNIX_TIMESTAMP_IN_MILLIS```|Timestamp in milliseconds|
+|```TIMEWINDOW_FOR_CONNECTION```|Time window in milliseconds before which the connection should be established from the timestamp provided.|
+|```HMAC_OF_DV_HEADER```|The base64 encoded HMAC SHA256 signature using your secret generated from the dvotc webapp for the parameters provided in the following format base64(hmacsha256(concat(apikey,timestamp,timewindow))|
 
 Below is a sample example for generating signature in a linux
 
