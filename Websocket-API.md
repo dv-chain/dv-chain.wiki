@@ -6,8 +6,16 @@ For connecting to dvotc websocket you need and API key and Secret which should b
 
 ### WS URL Format
 
-```wss://demo.dvchain.co/websocket?apikey=YOUR_API_KEY&timestamp=UNIX_TIMESTAMP_IN_MILLIS&timewindow=TIMEWINDOW_FOR_CONNECTION&signature=HMAC_OF_PARAMS```
+```wss://demo.dvchain.co/websocket```
 
+Authentication should be passed in the headers along with the following values.
+
+```
+DV-API-KEY=YOUR_API_KEY
+DV-TIMESTAMP=UNIX_TIMESTAMP_IN_MILLIS
+DV-TIMEWINDOW=TIMEWINDOW_FOR_CONNECTION
+DV-SIGNATURE=HMAC_OF_DV_HEADER
+```
 ```YOUR_API_KEY```
 API Key generated in DVOTC web app
 
@@ -17,8 +25,8 @@ Timestamp in millisecons
 ```TIMEWINDOW_FOR_CONNECTION```
 Time window in milliseconds before which the connection should be established from the timestamp provided.
 
-```HMAC_OF_PARAMS```
-The base64 encoded HMAC SHA256 signature using your secret generated from the dvotc webapp for the parameters provided in the following format urlencoded(base64(hmac256(concat(apikey,timestamp,timewindow)))
+```HMAC_OF_DV_HEADER```
+The base64 encoded HMAC SHA256 signature using your secret generated from the dvotc webapp for the parameters provided in the following format base64(hmac256(concat(apikey,timestamp,timewindow))
 
 ### Message Format
 
