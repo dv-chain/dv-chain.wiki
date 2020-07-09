@@ -58,7 +58,7 @@ All messages are sent as JSON string. All message should have the following fiel
 
 ```
 {
-  type : "type of message", //Supported are subscribe, unsubscribe, ping, request
+  type : "type of message", //Supported are subscribe, unsubscribe, ping, request, response, pong, info, error
   topic: "", //Subscription topic, for example BTC/USD for price feed
   event : "", //Event subscribing too, example: prices or unique id which will be echoed back in case of 
   request type
@@ -115,7 +115,7 @@ Here is a sample request message to get the available tickers.
 {
  type : "request",
  event: "some unique identifier to get match the response for this request",
- topic: "availabletickers",
+ topic: "/availablesymbols",
  data : {}
 }
 ```
@@ -124,7 +124,7 @@ The response for the above request will be
 ```
 {
   "type": "response",
-  "topic": "availabletickers",
+  "topic": "/availablesymbols",
   "event": "same unique identifier sent with the request",
   "data": [
     "BTC/USD",
@@ -162,10 +162,10 @@ Below is the pong
 { 
   type : "request",
   event: "1a272103-8a9a-454f-8d68-c5203302ff9d", 
-  topic: "createorder",
+  topic: "/createorder",
   data: {
     quoteId: "1a272103-8a9a-454f-8d68-c5203302ff9d",
-    orderType: "MARKET", //or Limit
+    orderType: "MARKET", //or LIMIT
     asset : "BTC",
     counterAsset: "USD",
     price : "125423",
