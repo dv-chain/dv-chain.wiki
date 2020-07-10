@@ -115,7 +115,7 @@ Here is a sample request message to get the available tickers.
 {
  type : "request",
  event: "some unique identifier to get match the response for this request",
- topic: "/availablesymbols",
+ topic: "availablesymbols",
  data : {}
 }
 ```
@@ -124,7 +124,7 @@ The response for the above request will be
 ```
 {
   "type": "response",
-  "topic": "/availablesymbols",
+  "topic": "availablesymbols",
   "event": "same unique identifier sent with the request",
   "data": [
     "BTC/USD",
@@ -162,10 +162,10 @@ Below is the pong
 { 
   type : "request",
   event: "1a272103-8a9a-454f-8d68-c5203302ff9d", 
-  topic: "/createorder",
+  topic: "createorder",
   data: {
     quoteId: "1a272103-8a9a-454f-8d68-c5203302ff9d",
-    orderType: "MARKET", //or LIMIT
+    orderType: "MARKET", //or LIMIT (limit order do not require the quoteId)
     asset : "BTC",
     counterAsset: "USD",
     price : "125423",
