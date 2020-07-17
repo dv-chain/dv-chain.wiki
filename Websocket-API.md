@@ -58,7 +58,7 @@ All messages are sent as JSON string. All message should have the following fiel
 
 ```
 {
-  type : "type of message", //Supported are subscribe, unsubscribe, ping, request, response, pong, info, error
+  type : "type of message", //Supported are subscribe, unsubscribe, request-response, ping-pong, info, error
   topic: "", //Subscription topic, for example BTC/USD for price feed
   event : "", //Event subscribing too, example: prices or unique id which will be echoed back in case of 
   request type
@@ -75,7 +75,7 @@ Subscription message subscribes to events that are streamed to the client, it ca
 {
  type: "subscribe",
  topic: "BTC/USD",
- event: "price",
+ event: "levels",
  data : {}
 }
 ```
@@ -113,7 +113,7 @@ Here is a sample request message to get the available tickers.
 
 ```
 {
- type : "request",
+ type : "request-response",
  event: "some unique identifier to get match the response for this request",
  topic: "availablesymbols",
  data : {}
@@ -123,7 +123,7 @@ The response for the above request will be
 
 ```
 {
-  "type": "response",
+  "type": "request-response",
   "topic": "availablesymbols",
   "event": "same unique identifier sent with the request",
   "data": [
@@ -140,7 +140,7 @@ It is recommended to send a ping message every few mins to ensure the connection
 
 ```
 { 
-  type : "ping",
+  type : "ping-pong",
   event: "1594057596919", //whatever sent is echoed back
   topic: "whatever sent is echoed back",
   data: {}
@@ -149,7 +149,7 @@ It is recommended to send a ping message every few mins to ensure the connection
 Below is the pong
 ```
 { 
-  type : "ping",
+  type : "ping-pong",
   event: "1594057596919", 
   topic: "whatever sent is echoed back",
   data: {}
@@ -160,7 +160,7 @@ Below is the pong
 
 ```
 { 
-  type : "request",
+  type : "request-response",
   event: "1a272103-8a9a-454f-8d68-c5203302ff9d", 
   topic: "createorder",
   data: {
@@ -174,6 +174,46 @@ Below is the pong
     side : "Buy",
     clientTag : "SOME CLIENT TAG",
   }
+}
+```
+
+### Subscribing to order changes
+
+All order updates are sent to order/ channel, to subscribe to order updates. Below is an example subscription message.
+
+```
+{
+ type: "subscribe",
+ topic: "order/#", //Available topics are order/Cancelled, order/Complete, order/Open, order/#(everthing)
+ event: "order-updates",
+ data : {}
+}
+```
+
+The update event will contain the order details.
+
+```
+{
+ type : "subscribe",
+ topic : "order/Complete",
+ event: "order-updates",
+ data : {
+  "_id": "e267c513-0b7a-4826-b683-f9ac004f6938",
+  "createdAt": "2020-07-17T20:22:20.687Z",
+  "limitPrice": "35522.30287233",
+  "price": 35532.26787233,
+  "quantity": 1.000357441005884,
+  "side": "Sell",
+  "user": {
+    "_id": "5cd07738b861c31e3bd61467",
+    "firstName": "USER",
+    "lastName": ""
+  },
+  "asset": "ETH",
+  "counterAsset": "USDT",
+  "status": "Complete",
+  "clientTag": null
+ }
 }
 ```
 
