@@ -103,7 +103,7 @@ Below is a sample event for price feed
     "quoteId": "51a1d123-6642-4704-83f7-24b253a9d45a",
     "market": "BTC/USD"
   },
-  "event": "price"
+  "event": "levels"
 }
 ```
 
