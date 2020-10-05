@@ -176,6 +176,99 @@ Below is the pong
   }
 }
 ```
+#### Get Limits/Balances
+
+Request for getting the unsettled position
+
+```
+{ 
+  type : "request-response",
+  event: "some_id_to_match_response", 
+  topic: "limits",
+  data: {}
+}
+```
+
+Response received for the limits topic.
+
+```
+{
+  "type": "request-response",
+  "event": "some_id_to_match_response",
+  "topic": "limits",
+  "data": {
+    "assets": [
+      {
+        "asset": "BTC",
+        "maxSell": 0.005,
+        "maxBuy": 0.005,
+        "position": 0.00000502
+      },
+      {
+        "asset": "USD",
+        "maxSell": 87.17,
+        "maxBuy": 87.17,
+        "position": 0.0249941614
+      },
+      {
+        "asset": "ETH",
+        "maxSell": 0.05,
+        "maxBuy": 0.05,
+        "position": 0
+      },
+      {
+        "asset": "DAI",
+        "maxSell": 10,
+        "maxBuy": 10,
+        "position": 0
+      },
+      {
+        "asset": "EUR",
+        "maxSell": 87.17,
+        "maxBuy": 87.17,
+        "position": 0
+      },
+      {
+        "asset": "GBP",
+        "maxSell": 87.17,
+        "maxBuy": 87.17,
+        "position": 0
+      },
+      {
+        "asset": "BAT",
+        "maxSell": 0,
+        "maxBuy": 0,
+        "position": 0
+      }
+    ],
+    "usdBalance": 0.0249941614
+  }
+}
+```
+### Cancelling Orders
+
+Request to cancel order
+```
+{
+  "type": "request-response",
+  "event": "some_id_to_match_response",
+  "topic": "cancelorder/:id",
+  "data": {}
+}
+```
+
+Response received for cancel roder
+
+```
+{
+  "type": "request-response",
+  "event": "some_id_to_match_response",
+  "topic": "cancelorder/b37c896a-1905-448c-aeef-fc1e8967c7a6",
+  "data": {
+    "message": "Order successfully cancelled."
+  }
+}
+```
 
 ### Subscribing to order changes
 
