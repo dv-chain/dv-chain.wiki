@@ -6,7 +6,7 @@ For connecting to dvotc websocket you need and API key and Secret which should b
 
 ### WS URL Format
 
-```wss://sandbox.dvchain.co/websocket```
+```wss://sandbox.trade.dvchain.co/websocket```
 
 For authentication, you should be pass in the following headers
 
