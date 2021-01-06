@@ -311,3 +311,16 @@ The update event will contain the order details.
 ```
 
 
+### Subscribing to Notifications
+
+Notifications subscribed will be pushed through Websocket if registered through your preferences.
+
+Below is an example subscription for a notification.
+
+```
+{"type":"subscribe","event":"notifications","topic":"LIMIT_CHANGED"} // Allowed topics are LIMIT_CHANGED, LIMIT_REACHED_80, LIMIT_REACHED_95, BATCH_CREATED, SETTLEMENT_ADDED, BATCH_SETTLED, LOGIN
+```
+
+
+
+
