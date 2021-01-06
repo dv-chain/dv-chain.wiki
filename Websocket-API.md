@@ -321,6 +321,29 @@ Below is an example subscription for a notification.
 {"type":"subscribe","event":"notifications","topic":"LIMIT_CHANGED"} // Allowed topics are LIMIT_CHANGED, LIMIT_REACHED_80, LIMIT_REACHED_95, BATCH_CREATED, SETTLEMENT_ADDED, BATCH_SETTLED, LOGIN
 ```
 
+Below is a sample LIMIT_REACHED response.
+
+```
+{
+  "type": "subscribe",
+  "event": "notifications",
+  "topic": "LIMIT_REACHED_80",
+  "data": {
+    "asset": "USD",
+    "unsettled": 87156.9,
+    "buyMax": 100000,
+    "sellMax": 100000,
+    "message": "You have reached 80% of your max unsettled buy limit for asset USD",
+    "user": {
+      "companyName": null,
+      "uuid": "69c2a0e7-b82c-42ee-821f-5d9097a31823"
+    },
+    "userName": "EXTERNAL",
+    "userEmail": "testexternaluser@test.com",
+    "text": "You have reached 80% of your max unsettled buy limit for asset USD for the account testexternaluser@test.com"
+  }
+}
+```
 
 
 
