@@ -322,7 +322,7 @@ Below is an example subscription for a notification.
 // Allowed topics are LIMIT_CHANGED, LIMIT_REACHED_80, IMIT_REACHED_95, BATCH_CREATED, SETTLEMENT_ADDED, BATCH_SETTLED, LOGIN, ORDER_CREATED, ORDER_CANCELLED, ORDER_FILLED
 ```
 
-Below is a sample LIMIT_REACHED response.
+Below are the sample for LIMIT_REACHED and ORDER_FILLED response.
 
 ```
 {
@@ -346,5 +346,29 @@ Below is a sample LIMIT_REACHED response.
 }
 ```
 
-
-
+```
+{
+  "type": "subscribe",
+  "event": "notifications",
+  "topic": "ORDER_FILLED",
+  "data": {
+    "_id": "4d8d2744-46e7-4609-b33f-0bc83b169be9",
+    "createdAt": "2021-07-26T14:35:31.850Z",
+    "filledAt": "2021-07-26T14:35:31.850Z",
+    "limitPrice": null,
+    "price": 0.65233,
+    "quantity": 1.5329664,
+    "side": "Sell",
+    "user": {
+      "_id": "b0e81c77-b78c-43c3-bbd1-006fd7026331",
+      "firstName": "Anand",
+      "lastName": "Test"
+    },
+    "asset": "XRP",
+    "counterAsset": "USD",
+    "status": "Complete",
+    "source": "UI",
+    "clientTag": null
+  }
+}
+```
