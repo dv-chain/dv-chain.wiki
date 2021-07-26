@@ -318,7 +318,8 @@ Notifications subscribed will be pushed through Websocket if registered through 
 Below is an example subscription for a notification.
 
 ```
-{"type":"subscribe","event":"notifications","topic":"LIMIT_CHANGED"} // Allowed topics are LIMIT_CHANGED, LIMIT_REACHED_80, LIMIT_REACHED_95, BATCH_CREATED, SETTLEMENT_ADDED, BATCH_SETTLED, LOGIN
+{"type":"subscribe","event":"notifications","topic":"LIMIT_CHANGED"} 
+// Allowed topics are LIMIT_CHANGED, LIMIT_REACHED_80, IMIT_REACHED_95, BATCH_CREATED, SETTLEMENT_ADDED, BATCH_SETTLED, LOGIN, ORDER_CREATED, ORDER_CANCELLED, ORDER_FILLED
 ```
 
 Below is a sample LIMIT_REACHED response.
