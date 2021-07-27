@@ -1,6 +1,6 @@
 ## API Authentication
 
-DV Chain rest API uses JSON Web Tokens(JWTs) as access token to allow access to all the rest API. Access tokens are created using a refresh token. Access tokens have an max expiry of upto 24 hours. Refresh tokens have an max expiry of upto 6 months.
+DV Chain rest API uses JSON Web Tokens(JWTs) as access token to allow access to all the rest API. Access tokens are created using a refresh token. Access tokens can have an max expiry of up to 24 hours. Refresh tokens can have an max expiry of up to 6 months.
 
 ### Generating Refresh token
 
