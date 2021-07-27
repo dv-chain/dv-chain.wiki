@@ -1,6 +1,6 @@
 ## API Authentication
 
-DV Chain rest API uses JSON Web Tokens(JWTs) as access token to allow access to all the rest API. Generating an access token is a two step process. 
+DV Chain rest API uses JSON Web Tokens(JWTs) as access token to allow access to all the rest API. Access tokens are created using a refresh token. Access tokens have an max expiry of upto 24 hours. Refresh tokens have an max expiry of upto 6 months.
 
 ### Generating Refresh token
 
@@ -22,12 +22,17 @@ Refresh token is generated from your accounts on the web ui after completing the
 
 ![Generate refresh token](https://i.imgur.com/RHrZKZB.png)
 
+### Generating Access token
 
-### Generating Refresh token
-You can request a read only JWT that will only allow actions that will not modify, create, or delete objects.
+You can retrive a new access token using your refresh token through BASIC authentication like below.
+
+```
+curl -u 05d67fea-8464-45ac-a9c4-982691acabf1:5ea017580ba72946e483d8ad93159ab4 https://sandbox.trade.dvchain.co/api/v5/auth
+```
+
 To retrieve a read only token, include scope=readOnly in your query params. Your request URL will look like:
 
-https://sandbox.trade.dvchain.co/api/v4/auth?scope=readOnly
+https://sandbox.trade.dvchain.co/api/v5/auth?scope=readOnly
 
 The API expects for your JWT to be included in all API requests to the server in a header that looks like the following:
 
