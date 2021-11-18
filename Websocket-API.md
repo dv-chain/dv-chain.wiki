@@ -176,6 +176,52 @@ Below is the pong
   }
 }
 ```
+
+#### Get a trade using id, clientTag, tradeKey(quoteId)
+
+Request for getting the status of trades, multiple values for each can be seperated by ','
+```
+    {
+        type : 'request-response',
+        topic: 'tradestatus',
+        event: "some-uuid-for-matching-response",
+        data : {
+            ids: 'e1a2619e-9cdf-4383-9fd4-75c16f2cda26',
+            tradeKeys: 'e1a2619e-9cdf-4383-9fd4-75c16f2cda26',
+            clientTags: 'e1a2619e-9cdf-4383-9fd4-75c16f2cda26'
+        }
+    };
+```
+
+Response received will be the array of trades.
+
+```
+{
+  "type": "request-response",
+  "topic": "tradestatus",
+  "event": "some-uuid-for-matching-response",
+  "data": [
+    {
+      "_id": "2fcdf4ae-6e82-43a1-bac2-ab0230731920",
+      "createdAt": "2021-11-03T13:24:02.717Z",
+      "price": 100000,
+      "quantity": 10,
+      "side": "Sell",
+      "user": {
+        "_id": "24c98051-02de-472b-be19-6e66bad0cd7e",
+        "firstName": "Anand",
+        "lastName": "Aravindan"
+      },
+      "asset": "BTC",
+      "counterAsset": "USD",
+      "status": "Complete",
+      "updatedAt": "2021-11-03T13:24:02.717Z",
+      "filledAt": "2021-11-03T13:24:02.717Z"
+    }
+  ]
+}
+```
+
 #### Get Limits/Balances
 
 Request for getting the unsettled position
