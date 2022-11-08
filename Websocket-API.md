@@ -418,3 +418,18 @@ Below are the sample for LIMIT_REACHED and ORDER_FILLED response.
   }
 }
 ```
+
+### Reconnect Message
+
+During our deployments and while re balancing websocket load we send a reconnect event which should be used to reconnect to other instances which helps avoid missing notifications messages.
+
+```
+{
+  "type": "info",
+  "event": "reconnect",
+  "topic": "",
+  "data": {
+    "message": "Server instance rebooting in a few seconds, disconnect and reconnect to other available instances"
+  }
+}
+```
