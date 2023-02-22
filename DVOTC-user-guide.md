@@ -73,6 +73,24 @@ To perform settlements operations users must access the batch they request to vi
 ### How to access a batch
 Once users have accessed the Batches page in DVOTC a page of their unsettled batches will appear. To access a batch users can click on the batch ID of the batch they wish to view. Each batch can be uniquely identifiable by their batch ID, created date, updated date, as well as the assets that are in each batch.
 
+## Reports
+On DVOTC we allow users to download reports of their trades, batches, and settlements. As well as giving users the flexibility to select the data they wish to include in their report.
+![Pasted image 20221128180451.png](https://raw.githubusercontent.com/dv-chain/dv-chain/assets/Pasted%20image%2020221128180451.png)
+### Report Type
+Users can create reports on various different operations in DVOTC including developing reports on their trades, batches, and settlements. To access different report types can be done by selecting the dropdown menu labeled 'Report Type'. Once selected a menu will appear with the various different report types available for the user to download. 
+
+### File Type
+There are two types of files available to download from DVOTC including CSV and JSON. As default all files are CSV but can be changed to JSON using the dropdown menu labeled 'File Type'.
+
+### Timeframe 
+When collecting a report users can select their preferred timeframe using the start and end dates they request to gather the report from. As default the selected time is UTC (Coordinated Universal Time) but can be changed by unselecting UTC beside the timeframe. 
+
+### Customizing a report
+Once a report type is selected a unique set of columns will appear according to the report type the user has selected. The selected columns will be the columns that will be used in the report and the available columns are the columns available to add to the report. For users to create their own custom report, simply select the columns to be included and unselect the columns to be excluded in the report. 
+
+### How to Download a Report?
+Once the preferences for the report have been set, to download the file users should click the export button at the bottom of the page. Once clicked users should wait a few seconds then refresh the page. Once the page is refreshed and the status states the report is completed users can click the download link beside the report they just exported. The report can be identified by numerous factors including the report type, created by, and created at. 
+
 ## Bottom navbar
 For ease of access DVOTC users can view their open trades, recent trades, and their limits at the bottom of every page in DVOTC.
 
