@@ -24,9 +24,6 @@ User can be notified by phone number via text message. To add the phone number y
 ### Frequency 
 After selecting the preferred notification methods users can select the frequency at which they get notified of each action. This is done by changing the value of the box beside the action from 0 to the preferred frequency at which the user wants to be notified.
 
-
-# DVOTC Functions
-
 # How To Trade On DVOTC
 
 ## How to Access Trading Page
