@@ -52,9 +52,9 @@ For using hmac in different programming languages see https://github.com/danharp
 
 We recommend sending protobuf messages on the binary websocket rather than the following text based messages.
 
-The proto file is located at https://github.com/dv-chain/dv-chain/blob/master/websocket.proto and the connection url for the websocket is wss://sandbox.trade.dvchain.co/ws
+The proto file is located at https://github.com/dv-chain/dv-chain/blob/master/websocket.proto and the connection url for the websocket is ```wss://sandbox.trade.dvchain.co/ws```
 
-### Message Format
+### Message Format (Text based websocket is deprecated, use the binary format above)
 
 All messages are sent as JSON string. All message should have the following fields.
 
