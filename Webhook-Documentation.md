@@ -37,7 +37,7 @@ Webhooks are configured through the DVOTC web interface in the **Preferences** s
    - Configure your webhook endpoint URL in your account settings
    - Save your preferences
 
-![Webhook Configuration](blob:https://github.com/5cb2ee91-81e6-49aa-a62c-d4e2203aadb4)
+![Webhook Configuration](https://raw.githubusercontent.com/dv-chain/dv-chain/refs/heads/master/public/images/Screenshot%20from%202025-08-14%2010-48-36.png)
 
 ### Supported Notification Types:
 
